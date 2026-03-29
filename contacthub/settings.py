@@ -80,8 +80,8 @@ WSGI_APPLICATION = 'contacthub.wsgi.application'
 
 DATABASES = {
     'default': dj_database_url.config(
-        # Replace this value with your local database's connection string
-        default='sqlite:///db.sqlite3',
+        # Reads the DATABASE_URL environment variable, or defaults to a local SQLite database if not set
+        default=config('DATABASE_URL', default='sqlite:///db.sqlite3'),
         conn_max_age=600
     )
 }
